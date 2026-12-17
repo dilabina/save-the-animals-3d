@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>SAVE THE ANIMALS – 3D PUZZLE ADVENTURE</title>
+  
+  <!-- Web App Manifest for Android PWA / Fullscreen -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FFB6C1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app-root">
+
+    <!-- SCREEN 1: SPLASH & MAIN MENU -->
+    <div id="screen-menu" class="screen active">
+      <div class="top-bar" style="background:transparent; border:none; width:100%;">
+        <div class="currency-badge">
+          <span class="icon">🪙</span>
+          <span class="player-coins-val">200</span>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button id="btn-menu-daily" class="btn-cute btn-round btn-yellow" title="Daily Reward" style="position:relative;">
+            🎁
+            <span id="daily-notify-badge" style="position:absolute; top:-2px; right:-2px; width:12px; height:12px; border-radius:50%; background:#FF4D4D; display:none;"></span>
+          </button>
+          <button id="btn-menu-achievements" class="btn-cute btn-round btn-purple" title="Achievements">
+            🏆
+          </button>
+          <button id="btn-menu-settings" class="btn-cute btn-round btn-blue" title="Pengaturan">
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <div class="brand-container">
+        <h1 class="game-logo">SAVE THE ANIMALS</h1>
+        <div class="game-sublogo">3D PUZZLE ADVENTURE</div>
+      </div>
+
+      <!-- Cute animal avatars -->
+      <div class="animal-parade">
+        <div class="animal-avatar-bubble">🐱</div>
+        <div class="animal-avatar-bubble">🐰</div>
+        <div class="animal-avatar-bubble">🐼</div>
+        <div class="animal-avatar-bubble">🐶</div>
+      </div>
+
+      <!-- Main Menu Buttons -->
+      <div class="menu-actions">
+        <button id="btn-menu-play" class="btn-cute btn-primary">
+          <span>🎮</span> MAIN SEKARANG
+        </button>
+        <button id="btn-menu-map" class="btn-cute btn-green">
+          <span>🗺️</span> PETA PETUALANGAN
+        </button>
+        <button id="btn-menu-collection" class="btn-cute btn-purple">
+          <span>🐾</span> KOLEKSI HEWAN 3D
+        </button>
+        <button id="btn-menu-shop" class="btn-cute btn-yellow">
+          <span>🛍️</span> TOKO & BOOSTER
+        </button>
+      </div>
+
+      <div class="menu-bottom-row">
+        <button id="btn-menu-howto" class="btn-cute btn-blue" style="font-size:0.9rem; padding:10px 20px;">
+          <span>❓</span> CARA BERMAIN
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: GAMEPLAY (3D PUZZLE CHAMBER) -->
+    <div id="screen-game" class="screen">
+      <div class="game-hud">
+        <button id="btn-hud-map" class="btn-cute btn-round btn-blue" title="Peta Level">
+          🗺️
+        </button>
+
+        <div class="level-title-badge">
+          <span id="hud-level-num" class="level-num">LEVEL 1 / 30</span>
+          <span id="hud-level-name" class="level-name">Langkah Pertama</span>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <div class="currency-badge">
+            <span class="icon">🪙</span>
+            <span class="player-coins-val">200</span>
+          </div>
+          <button id="btn-hud-restart" class="btn-cute btn-round btn-yellow" title="Ulangi Level">
+            🔄
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D WebGL Canvas Viewport -->
+      <div id="puzzle-canvas-container" class="canvas-viewport"></div>
+
+      <!-- Booster Floating Toolbar -->
+      <div class="game-boosters-bar">
+        <button id="btn-booster-hint" class="booster-btn" title="Petunjuk">
+          <div class="booster-circle">💡</div>
+          <span id="count-hints" class="booster-count">3</span>
+          <span class="booster-label">Hint</span>
+        </button>
+        <button id="btn-booster-undo" class="booster-btn" title="Kembalikan Pin">
+          <div class="booster-circle">↩️</div>
+          <span id="count-undos" class="booster-count">3</span>
+          <span class="booster-label">Undo</span>
+        </button>
+        <button id="btn-booster-skip" class="booster-btn" title="Lewati Level">
+          <div class="booster-circle">⏭️</div>
+          <span id="count-skips" class="booster-count">1</span>
+          <span class="booster-label">Skip</span>
+        </button>
+        <button id="btn-booster-heart" class="booster-btn" title="Perisai Hati">
+          <div class="booster-circle">🛡️</div>
+          <span id="count-hearts" class="booster-count">1</span>
+          <span class="booster-label">Shield</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: ADVENTURE WORLD MAP -->
+    <div id="screen-map" class="screen">
+      <div class="top-bar">
+        <button class="btn-cute btn-round btn-primary btn-back-to-menu">
+          🏠
+        </button>
+        <div style="font-weight:900; font-size:1.2rem;">PETA PETUALANGAN</div>
+        <div class="currency-badge">
+          <span class="icon">🪙</span>
+          <span class="player-coins-val">200</span>
+        </div>
+      </div>
+
+      <div class="map-content" id="world-map-container">
+        <!-- Generated by app.js -->
+      </div>
+    </div>
+
+    <!-- SCREEN 4: ANIMAL COLLECTION 3D VIEWER -->
+    <div id="screen-collection" class="screen">
+      <div class="top-bar">
+        <button class="btn-cute btn-round btn-primary btn-back-to-menu">
+          🏠
+        </button>
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div style="font-weight:900; font-size:1.15rem;">SUAKA SATWA 3D</div>
+          <span id="collection-count-badge" style="font-size:0.75rem; color:var(--color-gray); font-weight:800;">1 / 10 Terkumpul</span>
+        </div>
+        <div class="currency-badge">
+          <span class="icon">🪙</span>
+          <span class="player-coins-val">200</span>
+        </div>
+      </div>
+
+      <div class="collection-body">
+        <!-- 3D Orbit Animal Viewer -->
+        <div id="collection-3d-canvas" class="collection-3d-canvas-container"></div>
+
+        <!-- Horizontal Animal Selector Carousel -->
+        <div class="collection-nav-bar" id="collection-animal-tabs">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Detail Animal Card -->
+        <div class="animal-detail-card">
+          <div class="animal-detail-top">
+            <div>
+              <div id="collection-animal-name" class="animal-name">Mimi Si Kucing</div>
+              <div id="collection-animal-species" class="animal-species">Kucing Lucu • Pastel Peach</div>
+            </div>
+            <div id="collection-animal-status">✓ Telah Diselamatkan</div>
+          </div>
+          <div id="collection-animal-habitat" style="font-size:0.8rem; color:#009688; font-weight:800; margin-top:4px;">Habitat: Green Forest</div>
+          <div id="collection-animal-bio" class="animal-bio">
+            Kucing lincah penyuka susu hangat dan suka tidur di tempat yang empuk.
+          </div>
+
+          <!-- Interactive Action Buttons -->
+          <div class="animal-actions">
+            <button id="btn-anim-jump" class="btn-cute btn-blue">
+              <span>🦘</span> Lompat
+            </button>
+            <button id="btn-anim-happy" class="btn-cute btn-yellow">
+              <span>💖</span> Ceria
+            </button>
+            <button id="btn-anim-sleep" class="btn-cute btn-purple">
+              <span>💤</span> Tidur
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: IN-GAME SHOP -->
+    <div id="screen-shop" class="screen">
+      <div class="top-bar">
+        <button class="btn-cute btn-round btn-primary btn-back-to-menu">
+          🏠
+        </button>
+        <div style="font-weight:900; font-size:1.2rem;">TOKO BOOSTER</div>
+        <div class="currency-badge">
+          <span class="icon">🪙</span>
+          <span class="player-coins-val">200</span>
+        </div>
+      </div>
+
+      <div class="shop-content">
+        <!-- Shop items -->
+        <div class="shop-card">
+          <div class="shop-card-left">
+            <div class="shop-icon-bubble">💡</div>
+            <div>
+              <div class="shop-title">Petunjuk (Hint)</div>
+              <div class="shop-desc">Menampilkan panah 3D pin yang harus ditarik berikutnya.</div>
+            </div>
+          </div>
+          <button class="btn-cute btn-yellow btn-buy-shop-item" data-type="hints" data-cost="50" data-amount="1">
+            50 🪙
+          </button>
+        </div>
+
+        <div class="shop-card">
+          <div class="shop-card-left">
+            <div class="shop-icon-bubble">↩️</div>
+            <div>
+              <div class="shop-title">Batal Langkah (Undo)</div>
+              <div class="shop-desc">Mengembalikan pin terakhir ke posisi semula.</div>
+            </div>
+          </div>
+          <button class="btn-cute btn-blue btn-buy-shop-item" data-type="undos" data-cost="40" data-amount="1">
+            40 🪙
+          </button>
+        </div>
+
+        <div class="shop-card">
+          <div class="shop-card-left">
+            <div class="shop-icon-bubble">🛡️</div>
+            <div>
+              <div class="shop-title">Perisai Hati (Extra Heart)</div>
+              <div class="shop-desc">Melindungi hewan peliharaan dari 1 kali sentuhan bahaya.</div>
+            </div>
+          </div>
+          <button class="btn-cute btn-primary btn-buy-shop-item" data-type="hearts" data-cost="80" data-amount="1">
+            80 🪙
+          </button>
+        </div>
+
+        <div class="shop-card">
+          <div class="shop-card-left">
+            <div class="shop-icon-bubble">⏭️</div>
+            <div>
+              <div class="shop-title">Lewati Level (Skip)</div>
+              <div class="shop-desc">Langsung menyelesaikan level teka-teki yang sulit.</div>
+            </div>
+          </div>
+          <button class="btn-cute btn-purple btn-buy-shop-item" data-type="skips" data-cost="120" data-amount="1">
+            120 🪙
+          </button>
+        </div>
+
+        <div class="shop-card" style="background:#FFF9C4;">
+          <div class="shop-card-left">
+            <div class="shop-icon-bubble">🎁</div>
+            <div>
+              <div class="shop-title">Paket Penyelamat Super</div>
+              <div class="shop-desc">Dapatkan 3 Hint + 3 Undo + 2 Perisai + 1 Skip!</div>
+            </div>
+          </div>
+          <button class="btn-cute btn-green btn-buy-shop-item" data-type="hints" data-cost="200" data-amount="3">
+            200 🪙
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: LEVEL WIN -->
+    <div id="modal-win" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon-banner">🎉</div>
+        <div class="modal-title">HEWAN BERHASIL DISELAMATKAN!</div>
+        <div class="modal-desc">Kerja bagus! Jalur penyelamatan terbuka dengan sempurna.</div>
+
+        <div class="modal-stars" id="win-stars-row">
+          <span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+
+        <div class="currency-badge" style="margin-bottom:12px;">
+          <span class="icon">🪙</span>
+          <span id="win-coins-text">+50 Koin</span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-win-next" class="btn-cute btn-green">
+            <span>⏩</span> LEVEL BERIKUTNYA
+          </button>
+          <button id="btn-win-map" class="btn-cute btn-blue">
+            <span>🗺️</span> PETA LEVEL
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: LEVEL FAIL -->
+    <div id="modal-fail" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon-banner">😿</div>
+        <div class="modal-title">PENYELAMATAN GAGAL!</div>
+        <div class="modal-desc" id="fail-reason-text">Hewan terkena bahaya! Jangan menyerah, coba lagi urutan pin yang tepat.</div>
+
+        <div class="modal-actions">
+          <button id="btn-fail-retry" class="btn-cute btn-primary">
+            <span>🔄</span> COBA LAGI
+          </button>
+          <button id="btn-fail-undo" class="btn-cute btn-yellow">
+            <span>↩️</span> KEMBALIKAN PIN
+          </button>
+          <button class="btn-cute btn-blue btn-back-to-menu">
+            <span>🏠</span> MENU UTAMA
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: NEW ANIMAL UNLOCKED -->
+    <div id="modal-animal-unlocked" class="modal-overlay">
+      <div class="modal-card" style="border-color:var(--color-pink);">
+        <div class="modal-icon-banner" id="unlocked-animal-emoji" style="font-size:4.5rem;">🐰</div>
+        <div class="modal-title" id="unlocked-animal-title">HEWAN BARU TERBUKA!</div>
+        <div class="modal-desc" id="unlocked-animal-desc">
+          Kamu telah berhasil menyelamatkan teman baru! Hewan ini kini bergabung di Suaka Satwa 3D.
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-unlocked-continue" class="btn-cute btn-primary">
+            <span>💖</span> HEBAT! LANJUTKAN
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: SETTINGS -->
+    <div id="modal-settings" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-title">PENGATURAN</div>
+
+        <div class="settings-list">
+          <div class="settings-item">
+            <span class="settings-label">🎵 Musik Latar</span>
+            <label class="switch">
+              <input type="checkbox" id="toggle-music" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="settings-item">
+            <span class="settings-label">🔊 Efek Suara (SFX)</span>
+            <label class="switch">
+              <input type="checkbox" id="toggle-sfx" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="settings-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
+            <span class="settings-label">Volume Musik</span>
+            <input type="range" id="slider-music" min="0" max="1" step="0.05" value="0.6" style="width:100%;">
+          </div>
+          <div class="settings-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
+            <span class="settings-label">Volume SFX</span>
+            <input type="range" id="slider-sfx" min="0" max="1" step="0.05" value="0.8" style="width:100%;">
+          </div>
+        </div>
+
+        <div style="font-size:0.75rem; color:var(--color-gray); margin-bottom:12px;">
+          SAVE THE ANIMALS – 3D PUZZLE ADVENTURE v1.0.0<br>
+          Game Mobile Android Resmi
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-reset-progress" class="btn-cute" style="background:#FFEAEA; color:#D32F2F; border-color:#FFCDD2; font-size:0.85rem; padding:8px;">
+            ⚠️ Reset Data Permainan
+          </button>
+          <button id="btn-close-settings" class="btn-cute btn-primary">
+            SIMPAN & TUTUP
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: HOW TO PLAY -->
+    <div id="modal-howto" class="modal-overlay">
+      <div class="modal-card" style="max-width:380px;">
+        <div class="modal-title">CARA BERMAIN</div>
+        <div class="modal-desc">Pelajari tips menyelamatkan hewan lucu:</div>
+
+        <div class="how-to-steps">
+          <div class="how-to-step">
+            <span class="step-num">1</span>
+            <div><strong>Tarik Pin:</strong> Sentuh atau geser pin emas untuk mencabutnya dari dinding chamber.</div>
+          </div>
+          <div class="how-to-step">
+            <span class="step-num">2</span>
+            <div><strong>Padamkan Lava:</strong> Alirkan air ke lahar panas. Air akan mendinginkan lahar menjadi batu obsidian padat yang aman dipijak!</div>
+          </div>
+          <div class="how-to-step">
+            <span class="step-num">3</span>
+            <div><strong>Kalahkan Monster:</strong> Jatuhkan batu bulat besar ke atas monster nakal untuk menyingkirkannya.</div>
+          </div>
+          <div class="how-to-step">
+            <span class="step-num">4</span>
+            <div><strong>Capai Gerbang Suaka:</strong> Buka jalan hingga hewan berjalan aman ke pintu keluar hijau berkilau!</div>
+          </div>
+        </div>
+
+        <button id="btn-close-howto" class="btn-cute btn-primary" style="width:100%;">
+          SAYA MENGERTI!
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: DAILY REWARD -->
+    <div id="modal-daily" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon-banner">🎁</div>
+        <div class="modal-title">HADIAH HARIAN</div>
+        <div class="modal-desc" id="daily-streak-text">Streak Harian: Hari ke-1 / 7</div>
+
+        <div style="background:var(--color-cream); padding:14px; border-radius:var(--radius-md); margin:14px 0; width:100%;">
+          <div style="font-size:1.8rem;">🪙 +150 Koin & 💡 +1 Hint</div>
+          <div style="font-size:0.8rem; color:var(--color-gray); margin-top:4px;">Login setiap hari untuk mendapatkan hadiah yang semakin besar!</div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-claim-daily" class="btn-cute btn-green">
+            KLAIM HADIAH HARI INI
+          </button>
+          <button id="btn-close-daily" class="btn-cute btn-primary">
+            TUTUP
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: ACHIEVEMENTS -->
+    <div id="modal-achievements" class="modal-overlay">
+      <div class="modal-card" style="max-width:380px; max-height:80vh; overflow-y:auto;">
+        <div class="modal-title">PENCAPAIAN (ACHIEVEMENTS)</div>
+        <div class="modal-desc">Selesaikan tantangan untuk mendapatkan koin gratis:</div>
+
+        <div id="achievements-list-container" style="display:flex; flex-direction:column; gap:10px; width:100%; margin:14px 0;">
+          <!-- Generated by app.js -->
+        </div>
+
+        <button id="btn-close-achievements" class="btn-cute btn-primary" style="width:100%;">
+          TUTUP
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "appId": "com.savetheanimals.puzzleadventure3d",
+  "appName": "Save The Animals 3D",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#FFF5E4",
+    "allowMixedContent": true,
+    "captureInput": true
+  }
+}
